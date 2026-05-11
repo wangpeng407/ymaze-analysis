@@ -15,8 +15,19 @@ st.markdown("""
 .step.done { background:#2e7d32; color:#fff; }
 .card { background:#f8f9fb; border-radius:10px; padding:20px; margin-bottom:16px; border:1px solid #e8eaed; }
 .metric-box { background:#fff; border-radius:8px; padding:10px 16px; border:1px solid #e0e0e0; }
+.title-red { color:#d32f2f; }
+.title-blue { color:#1565c0; }
 </style>
 """, unsafe_allow_html=True)
+
+def alternating_title(text):
+    chars = []
+    colors = ['title-red', 'title-blue']
+    for i, ch in enumerate(text):
+        chars.append(f'<span class="{colors[i % 2]}">{ch}</span>')
+    return ''.join(chars)
+
+st.markdown(f'<h1 style="text-align:center;font-size:28px;margin-bottom:8px;">{alternating_title("圣研生物：Y迷宫数据处理平台")}</h1>', unsafe_allow_html=True)
 
 # ── Helpers ──
 def clean_entry(entry):
