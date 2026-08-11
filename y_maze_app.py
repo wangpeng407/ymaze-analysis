@@ -36,7 +36,7 @@ def clean_entry(entry):
     s = str(entry)
     if '头部探究区域' in s:
         return None
-    if s == "进入区域:''" or s == "进入区域:'中央'":
+    if s in {"进入区域:''", "进入区域:'中央'", "进入区域:'中心'"}:
         return None
     m = re.search(r"进入区域:'臂([ABC])'", s)
     if m:
